@@ -1,4 +1,7 @@
 import { ShaderMaterial, Color } from "three";
+import { foliageColors } from "./MaterialsConfig";
+import { lightingParams } from "../configs/LightingConfig";
+import { arenaParams } from "../configs/EnvironmentConfig";
 
 export const GrassMaterial = new ShaderMaterial({
 	vertexShader: `
@@ -59,12 +62,12 @@ export const GrassMaterial = new ShaderMaterial({
 	`,
 	uniforms: { 
 		uTime: { value: 0 }, 
-		uWindStrength: { value: 2.5 },
-		uBaseColor: {value: new Color(0xFFFFFF)},
-		uTipColor: {value: new Color(0xFFFFFF)},
-		uVisibleRadius: {value: 10},
-		uFogRadius: {value: 15},
-		uFogColor: {value: new Color(0x87CEEB)}
+		uWindStrength: { value: arenaParams.windStrength },
+		uBaseColor: {value: new Color(foliageColors.grassBase)},
+		uTipColor: {value: new Color(foliageColors.grassTip)},
+		uVisibleRadius: {value: arenaParams.visibleRadius },
+		uFogRadius: {value: arenaParams.silhouetteRadius },
+		uFogColor: {value: new Color(lightingParams.ambient.hemiBase)}
 		},
 		toneMapped: true
 });

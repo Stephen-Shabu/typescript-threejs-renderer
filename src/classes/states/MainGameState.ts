@@ -27,6 +27,8 @@ import MessageBus from "../messages/MessageBus";
 import { MobDiedMessage } from "../messages/Messages";
 import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.js";
 import { GrassMaterial } from "../../materials/GrassMaterial";
+import { foliageColors } from "../../materials/MaterialsConfig";
+import { lightingParams, shadowParams, lightProbeParams } from "../../configs/LightingConfig";
 import { applyFogOfWar } from "../../materials/FogOfWarApplier";
 
 export class MainGameState extends GameState
@@ -35,7 +37,7 @@ export class MainGameState extends GameState
 	private barbarian: MobActor | undefined;
 	private sampler: MeshSurfaceSampler | undefined;
 	
-	private directionalLight: DirectionalLight = new DirectionalLight(0xffffff, 1);
+	private directionalLight: DirectionalLight = new DirectionalLight(lightingParams.direct.color, lightingParams.direct.intensity);
 	private sunPosition: Vector3 = new Vector3();
 	
     public initialise(): void
@@ -177,15 +179,15 @@ export class MainGameState extends GameState
 		
 		this.directionalLight.position.copy(this.sunPosition).multiplyScalar(15);
 		this.directionalLight.castShadow = true;
-		this.directionalLight.shadow.mapSize.width = 2048;
-		this.directionalLight.shadow.mapSize.height = 2048;
-		this.directionalLight.shadow.camera.near = 1;
-		this.directionalLight.shadow.camera.far = 40;
-		this.directionalLight.shadow.camera.left = -40;
-		this.directionalLight.shadow.camera.right = 40;
-		this.directionalLight.shadow.camera.top = 20;
-		this.directionalLight.shadow.camera.bottom = -20;
-		this.directionalLight.shadow.bias = -0.001;
+		this.directionalLight.shadow.mapSize.width = shadowParams.mapWidth;
+		this.directionalLight.shadow.mapSize.height = shadowParams.mapHeight;
+		this.directionalLight.shadow.camera.near = shadowParams.nearPlane;
+		this.directionalLight.shadow.camera.far = shadowParams.farPlane;
+		this.directionalLight.shadow.camera.left = shadowParams.leftBound;
+		this.directionalLight.shadow.camera.right = shadowParams.rightBound;
+		this.directionalLight.shadow.camera.top = shadowParams.topBound;
+		this.directionalLight.shadow.camera.bottom = shadowParams.bottomBound;
+		this.directionalLight.shadow.bias = shadowParams.bias;
 		
 		this.gameScene.add(this.directionalLight);
 		this.gameScene.add(new CameraHelper(this.directionalLight.shadow.camera));
@@ -200,17 +202,31 @@ export class MainGameState extends GameState
 	
 	async bake(): Promise<void>
 	{
-		this.gameScene.background = new Color(0x87CEEB);
-		const hemiLight = new HemisphereLight(0x87CEEB, 0xFFBF00, 4);
+		this.gameScene.background = new Color(lightingParams.ambient.hemiBase);
+		const hemiLight = new HemisphereLight(lightingParams.ambient.hemiBase, lightingParams.ambient.hemiSecondary, lightingParams.ambient.intensity);
         hemiLight.position.copy(this.sunPosition).multiplyScalar(15);
         this.gameScene.add(hemiLight);
 		
-		const lightProbeGrid = new LightProbeGrid(45, 4, 45, 10, 5, 10);
+		const lightProbeGrid = new LightProbeGrid
+		(lightProbeParams.width, 
+		lightProbeParams.height, 
+		lightProbeParams.depth, 
+		lightProbeParams.wideProbeCount, 
+		lightProbeParams.heightProbeCount, 
+		lightProbeParams.depthProbeCount);
+		
 		this.gameScene.add(lightProbeGrid);
 		lightProbeGrid.position.set(0, 1.2, 0);
 		lightProbeGrid.scene = this.gameScene;
 		
-		lightProbeGrid.bake( this.renderContext.getGLRenderer(), this.gameScene, { cubemapSize: 32, near: 0.05, far: 20, bounces: 3 } );
+		lightProbeGrid.bake( this.renderContext.getGLRenderer(), this.gameScene, 
+		{ 
+			cubemapSize: lightProbeParams.cubemapSize, 
+			near: lightProbeParams.nearPlane, 
+			far: lightProbeParams.farPlane, 
+			bounces: lightProbeParams.bounces
+		});
+		
 		this.gameScene.remove(hemiLight);
 		const helper = new LightProbeGridHelper(lightProbeGrid);
 		this.gameScene.add(helper);

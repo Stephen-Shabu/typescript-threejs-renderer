@@ -1,11 +1,14 @@
 import { Material, Color, Vector2 } from "three";
+import { foliageColors } from "./MaterialsConfig";
+import { lightingParams } from "../configs/LightingConfig";
+import { arenaParams } from "../configs/EnvironmentConfig";
 
 const fogSettings = {
     center: new Vector2(0, 0),
-    visibleRadius: 10,
-    silhouetteRadius: 15,
-    disappearRadius: 25,
-    fogColor: new Color(0x87CEEB)
+    visibleRadius: arenaParams.visibleRadius,
+    silhouetteRadius: arenaParams.silhouetteRadius,
+    disappearRadius: arenaParams.edgeRadius,
+    fogColor: new Color(lightingParams.ambient.hemiBase)
 };
 
 export const applyFogOfWar = (material: Material): void =>

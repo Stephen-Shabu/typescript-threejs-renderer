@@ -76,32 +76,27 @@
         {
           "alias": "sm_common_tree_01",
           "type": "gltf",
-          "src": "./assets/models/enivronment/sm_tree_detailed.gltf"
+          "src": "./assets/models/enivronment/tree_thin_dark.gltf"
         },
         {
-          "alias": "sm_courthouse_01",
+          "alias": "sm_common_stone_01",
           "type": "gltf",
-          "src": "./assets/models/enivronment/sm_courthouse.glb"
-        },
-        {
-          "alias": "sm_rock_moss_07",
-          "type": "fbx",
-          "src": "./assets/models/enivronment/sm_rock_moss_7.fbx"
-        },
-        {
-          "alias": "sm_tree_01",
-          "type": "fbx",
-          "src": "./assets/models/enivronment/sm_tree_1.fbx"
+          "src": "./assets/models/enivronment/sm_stone_small_01.gltf"
         },
 		{
           "alias": "sm_common_grass_01",
           "type": "gltf",
-          "src": "./assets/models/enivronment/sm_grass.gltf"
+          "src": "./assets/models/enivronment/sm_grass_01.gltf"
         },
 		{
           "alias": "sm_common_grass_02",
           "type": "gltf",
-          "src": "./assets/models/enivronment/sm_grass_dense.gltf"
+          "src": "./assets/models/enivronment/sm_grass_02.gltf"
+        },
+		{
+          "alias": "sm_common_shrub_01",
+          "type": "gltf",
+          "src": "./assets/models/enivronment/sm_plant_bush_01.gltf"
         }
       ]
     },

@@ -236,14 +236,11 @@ export class MainGameState extends GameState
 	{
 		const grassResource = this.resourceModule.getAsset("sm_common_tree_01");
 		const grassDenseResource = this.resourceModule.getAsset("sm_common_grass_02");
-		
+
 		const grassClone = grassDenseResource.scene.clone() as Group;
 		const grassMesh = UtilityFunctions.getMesh(grassClone);
 		const grassInstance = new InstancedMesh(grassMesh!.geometry, GrassMaterial, 1000);
-		
-		GrassMaterial.uniforms.uBaseColor.value = new Color(0x9ACD32);
-		GrassMaterial.uniforms.uTipColor.value = new Color(0xF5DEB3);
-		
+
 		const dummy = new Object3D();
 		const position = new Vector3();
 		const phases = new Float32Array(1000);

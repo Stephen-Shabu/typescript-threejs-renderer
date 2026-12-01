@@ -30,7 +30,7 @@ export class GameState
     {
         this.renderContext = renderer;
         this.gameScene = new Scene();
-        this.gameCamera = new OrbitalCamera(75, 0.1, 1000);
+        this.gameCamera = new OrbitalCamera();
     }
 
     public initialise(): void

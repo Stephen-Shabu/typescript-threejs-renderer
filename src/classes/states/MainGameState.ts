@@ -306,7 +306,7 @@ export class MainGameState extends GameState
         this.player.update(dt);
 		this.barbarian?.update(dt);
 		
-        this.gameCamera.updateOrbit(characterPos, orbitDirection, 10, dt);
+        this.gameCamera.updateOrbit(characterPos, orbitDirection, dt);
         this.gameCamera.View.lookAt(characterPos);
 		
 		GrassMaterial.uniforms.uTime.value += dt;

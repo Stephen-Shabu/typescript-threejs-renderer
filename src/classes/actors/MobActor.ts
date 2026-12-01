@@ -36,7 +36,7 @@ export class MobActor extends DynamicActor
 	
 	private hurtboxActor: DynamicActor = new DynamicActor(
 	{
-		colliderDesc: RAPIER.ColliderDesc.cuboid(0.3, 0.3, 0.3)
+		colliderDesc: RAPIER.ColliderDesc.cuboid(0.3, 0.4, 0.3)
 			.setActiveCollisionTypes(RAPIER.ActiveCollisionTypes.ALL)
 			.setActiveEvents(RAPIER.ActiveEvents.COLLISION_EVENTS)
 			.setSensor(true)
@@ -50,7 +50,7 @@ export class MobActor extends DynamicActor
 		super(desc);
 		
 		this.movementComponent = new Movement(this.actorRigidbody, this.actorRootObject);
-		this.healthComponent = new Health(5);
+		this.healthComponent = new Health(115);
 		this.healthFXComponent = new HealthFx(this.healthComponent , this.meshes[0].material);
 
 		this.meleeWeapon = new Weapon(resourceModule, unitData.weapon, 

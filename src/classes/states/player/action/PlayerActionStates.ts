@@ -41,14 +41,20 @@ export class PlayerLightAttackState implements ActionStateCapable
 {
     priority: number = 10;
     canBeInterupted: boolean = false;
+	private canStopHit: boolean = false;
+	private isHitBoxActive: boolean = false;
     private timer: number = 0;
     private queuedNext: boolean = false;
-    private readonly DURATION = 0.6;
+    private DURATION: number = 0.0;
     private readonly COMBO_WINDOW_START = 0.3;
     private readonly COMBO_WINDOW_END = 0.6;
-	private readonly HIT_STOP_DURATION = 0.2;
+	private readonly HIT_STOP_DURATION = 0.15;
+	private readonly ACTIVE_WINDOW_START = 0.5;
 
-    constructor(private actionFSM: PlayerActionStateMachine, private ctx: PlayerContext){}
+    constructor(private actionFSM: PlayerActionStateMachine, private ctx: PlayerContext)
+	{
+		this.DURATION = this.ctx.Animation?.Clips["Attack_Light_01"].duration!;
+	}
 
     enter(): void
     {
@@ -56,40 +62,15 @@ export class PlayerLightAttackState implements ActionStateCapable
         this.queuedNext = false;
 		
 		this.ctx.Animation?.playActionOnce("Attack_Light_01", {fadeOut: 0.25, fadeIn: 0.1, weight: 1, timeScale: 1})
-        
-		const playerPosition = this.ctx.Rigidbody?.translation();
-        const playerForward: Vector3 = new Vector3(0, 0, 1).applyQuaternion(this.ctx.Transform!.quaternion);
-		
-        if (playerPosition != undefined)
-        {
-			this.ctx.MeleeWeapon?.setHitBoxInteractivity(true);
-            const attackVector = new Vector3(playerPosition.x, playerPosition.y, playerPosition.z).add(playerForward);
-			attackVector.normalize();
-			
-			const hitDirection = playerForward.clone().normalize();
-			
-			this.ctx.MeleeWeapon.HitBox.onHitboxActivated = (hurtBox) => 
-			{ 
-				this.ctx.MeleeWeapon?.setHitBoxInteractivity(false);
-				genRunner(this.applyHitStop());
-			}; 
-			
-			if(this.ctx.MeleeWeapon)
-			{
-				this.ctx.MeleeWeapon.ColliderData.hitInfo = 
-				{
-					hitPoint: {x:0, y:0, z:0}, 
-					hitNormal: {x:hitDirection.x, y:hitDirection.y, z:hitDirection.z}
-				};
-			}
-        }
 		
 		this.ctx.IsAttackPause = true;
     }
 
     update(dt: number): void
     {
-        this.timer += dt;
+		if(!this.canStopHit)
+			this.timer += dt;
+		
         const input = Singleton.get().Input;
         let actionPressed: number = (input.MouseButtons.get('leftMouse')?.isDown ? 1 : 0);
 		
@@ -101,6 +82,38 @@ export class PlayerLightAttackState implements ActionStateCapable
         {
             this.queuedNext = true;
         }
+		
+		if(this.timer >= this.ACTIVE_WINDOW_START && !this.isHitBoxActive)
+		{
+			this.isHitBoxActive = true;
+			
+			const playerPosition = this.ctx.Rigidbody?.translation();
+			const playerForward: Vector3 = new Vector3(0, 0, 1).applyQuaternion(this.ctx.Transform!.quaternion);
+			
+			if (playerPosition != undefined)
+			{
+				this.ctx.MeleeWeapon?.setHitBoxInteractivity(true);
+				const attackVector = new Vector3(playerPosition.x, playerPosition.y, playerPosition.z).add(playerForward);
+				attackVector.normalize();
+				
+				const hitDirection = playerForward.clone().normalize();
+				
+				this.ctx.MeleeWeapon.HitBox.onHitboxActivated = (hurtBox) => 
+				{ 
+					this.ctx.MeleeWeapon?.setHitBoxInteractivity(false);
+					genRunner(this.applyHitStop());
+				}; 
+				
+				if(this.ctx.MeleeWeapon)
+				{
+					this.ctx.MeleeWeapon.ColliderData.hitInfo = 
+					{
+						hitPoint: {x:0, y:0, z:0}, 
+						hitNormal: {x:hitDirection.x, y:hitDirection.y, z:hitDirection.z}
+					};
+				}
+			}
+		}
 
         if (this.timer >= this.DURATION)
         {
@@ -112,7 +125,7 @@ export class PlayerLightAttackState implements ActionStateCapable
             }
             else
             {
-                this.actionFSM.forceIdle();
+				this.actionFSM.forceIdle();
             }
         }
     }
@@ -126,6 +139,8 @@ export class PlayerLightAttackState implements ActionStateCapable
 		
 		this.ctx.MeleeWeapon?.setHitBoxInteractivity(false);
 		this.ctx.IsAttackPause = false;
+		this.isHitBoxActive = false;
+		this.canStopHit = false;
     }
 	
     canTransitionTo(ctor: Ctor): boolean
@@ -136,11 +151,15 @@ export class PlayerLightAttackState implements ActionStateCapable
 	private *applyHitStop()
 	{
 		this.ctx.Animation?.setHitStop(true);
+		this.canStopHit = true;
 		
 		yield* YieldInstructions.waitForSeconds(this.HIT_STOP_DURATION);
 		
+		this.canStopHit = false;
 		this.ctx.Animation?.setHitStop(false);
 	}
+	
+	
 }
 
 export class PlayerLightAttackRecovery implements ActionStateCapable

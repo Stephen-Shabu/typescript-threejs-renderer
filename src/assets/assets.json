@@ -16,7 +16,7 @@
         {
           "alias": "sm_lone_spartan",
           "type": "gltf",
-          "src": "./assets/models/characters/sm_lone_spartan_02.glb"
+          "src": "./assets/models/characters/sm_lone_spartan_03.glb"
         },
 		{
           "alias": "sm_barabian_base_unit_01",

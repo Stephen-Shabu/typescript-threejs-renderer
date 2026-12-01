@@ -30,6 +30,7 @@ import { GrassMaterial } from "../../materials/GrassMaterial";
 import { foliageColors } from "../../materials/MaterialsConfig";
 import { lightingParams, shadowParams, lightProbeParams } from "../../configs/LightingConfig";
 import { applyFogOfWar } from "../../materials/FogOfWarApplier";
+import { arenaParams } from "../../configs/EnvironmentConfig";
 
 export class MainGameState extends GameState
 {
@@ -103,9 +104,9 @@ export class MainGameState extends GameState
 
                 const floorDesc: ActorDesc = 
 				{
-					geometries: [new PlaneGeometry(40 ,40)],
+					geometries: [new PlaneGeometry(arenaParams.floorColliderArea.w , arenaParams.floorColliderArea.d)],
 					material: groundMat,
-					colliderDesc: RAPIER.ColliderDesc.cuboid(20.0, 0.1, 20.0),
+					colliderDesc: RAPIER.ColliderDesc.cuboid(arenaParams.floorColliderArea.w, arenaParams.floorColliderArea.h, arenaParams.floorColliderArea.d),
 					colliderData: {colliderType: ColliderType.BODY }
 				};
 				

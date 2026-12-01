@@ -265,6 +265,7 @@ export class MainGameState extends GameState
 			
 			grassInstance.setMatrixAt(i, dummy.matrix);
 		}
+		
 		grassMesh!.geometry.setAttribute('phase', new InstancedBufferAttribute(phases, 1));
 		grassMesh!.geometry.setAttribute('amplitude', new InstancedBufferAttribute(amplitudes, 1));
 		grassInstance.castShadow = true;

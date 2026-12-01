@@ -158,8 +158,6 @@ export class PlayerLightAttackState implements ActionStateCapable
 		this.canStopHit = false;
 		this.ctx.Animation?.setHitStop(false);
 	}
-	
-	
 }
 
 export class PlayerLightAttackRecovery implements ActionStateCapable

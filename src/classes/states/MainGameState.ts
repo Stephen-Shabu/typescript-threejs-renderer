@@ -193,6 +193,11 @@ export class MainGameState extends GameState
 		this.gameScene.add(new CameraHelper(this.directionalLight.shadow.camera));
 		
         console.log("Main Game State initialised");
+		
+		MessageBus.subscribe(MobDiedMessage, (msg: MobDiedMessage) => 
+		{
+			console.log("Mob Died");
+		});
     }
 	
 	async initBake() : Promise<void>

@@ -9,3 +9,6 @@ export class GenericMessage
         this.timeStamp = timeStamp;
     }
 }
+
+export class PlayerDiedMessage{}
+export class MobDiedMessage{}

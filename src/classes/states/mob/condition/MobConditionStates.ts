@@ -3,7 +3,9 @@ import BaseStateMachine from "../../../../core/StateMachine/BaseStateMachine"
 import { MobContext } from "../MobContext"
 import { HitInfo } from "../../../../core/PhysicsWorld";
 import { Vector3 } from "three/src/math/Vector3.js";
-import { MathUtilsExtended } from "../../../utility/MathUtilsExtended"
+import { MathUtilsExtended } from "../../../utility/MathUtilsExtended";
+import MessageBus from "../../../messages/MessageBus";
+import { MobDiedMessage } from "../../../messages/Messages";
 
 export class MobNormalState implements StateCapable 
 {
@@ -155,6 +157,7 @@ export class MobDeathState implements StateCapable
 		{
 			this.toggle = true;
 			console.log("i have finally died!")
+			MessageBus.publish(new MobDiedMessage());
 		}
     }
 

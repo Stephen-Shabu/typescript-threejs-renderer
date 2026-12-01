@@ -18,6 +18,8 @@ export type ActionArgs =
 
 export class Animation
 {
+	get Clips() { return this.actions; }
+	
 	private mixer: AnimationMixer;
 	private actions: Record<string, AnimationClip> = {};
 	private currentAction: AnimationAction;

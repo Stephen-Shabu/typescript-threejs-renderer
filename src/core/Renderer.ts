@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { BatchedRenderer } from "three.quarks";
 
 export class Renderer
 {	
@@ -16,6 +17,11 @@ export class Renderer
     {
         return this.webGlContext;
     }
+	
+	get VfxRenderer(): BatchedRenderer
+	{
+		return this.vfxBatchRenderer;
+	}
 
 	private static DELTA_TIME: number = 0;
     private activeScene: THREE.Scene = new THREE.Scene();
@@ -23,6 +29,7 @@ export class Renderer
     private webGlContext: THREE.WebGLRenderer;
     private hasRenderStarted: boolean = false;
     private elapsedTime: number = 0;
+	private vfxBatchRenderer: BatchedRenderer;
 
     constructor()
     {
@@ -35,11 +42,14 @@ export class Renderer
         this.webGlContext.domElement.addEventListener("click", () => {
             this.webGlContext.domElement.requestPointerLock();
         });
+		
+		this.vfxBatchRenderer = new BatchedRenderer();
     }
 
     public updateScene(scene: THREE.Scene, camera: THREE.PerspectiveCamera): void
     {
         this.activeScene = scene;
+		this.activeScene.add(this.vfxBatchRenderer);
         this.activeCamera = camera;
     }
 
@@ -58,7 +68,8 @@ export class Renderer
             updateGameState(deltaTime);
 
             prevTime = time;
-
+			
+			this.vfxBatchRenderer.update(deltaTime);
             this.webGlContext?.render(this.activeScene, this.activeCamera);
         }
 

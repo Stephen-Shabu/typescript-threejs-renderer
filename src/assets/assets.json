@@ -118,6 +118,16 @@
           "src": "./assets/textures/utility/alpha.jpg"
         }
       ]
-    }
+    },
+	{
+		"name": "vfx-textures",
+		"assets": [
+			{
+				"alias": "t_tunel_ring",
+				"type": "texture",
+				"src": "./assets/textures/vfx/t_tunel_ring.png"
+			}
+		]
+	}
   ]
 }

@@ -5,6 +5,8 @@ import RAPIER from '../../../../core/PhysicsWorld';
 import { Vector3 } from "three/src/math/Vector3.js";
 import Singleton from "../../../../core/Singleton";
 import { YieldInstructions, genRunner } from "../../../utility/UtilityFunctions";
+import { RequestHitEffect } from "../../../messages/Messages";
+import MessageBus from "../../../messages/MessageBus";
 
 export class PlayerIdleActionState implements ActionStateCapable
 {
@@ -101,6 +103,7 @@ export class PlayerLightAttackState implements ActionStateCapable
 				this.ctx.MeleeWeapon.HitBox.onHitboxActivated = (hurtBox) => 
 				{ 
 					this.ctx.MeleeWeapon?.setHitBoxInteractivity(false);
+					MessageBus.publish(new RequestHitEffect(this.ctx.MeleeWeapon.HitBox.Root.position.clone()));
 					genRunner(this.applyHitStop());
 				}; 
 				

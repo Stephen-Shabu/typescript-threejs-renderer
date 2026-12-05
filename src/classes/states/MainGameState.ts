@@ -2,16 +2,13 @@ import { GameState } from "../../core/GameState";
 import { UtilityFunctions, YieldInstructions, genRunner } from "../utility/UtilityFunctions";
 import { ActorDesc, ColliderData } from "../../core/Actor";
 import Singleton from "../../core/Singleton";
-import { Vector3 } from 'three/src/math/Vector3.js';
 import { HemisphereLight } from "three/src/lights/HemisphereLight";
 import { DirectionalLight } from "three/src/lights/DirectionalLight";
 import { PlaneGeometry } from "three/src/geometries/PlaneGeometry";
 import { Group } from "three/src/objects/Group.js";
-import { MeshStandardMaterial, Vector2, Mesh, CameraHelper, InstancedMesh, Matrix4, InstancedBufferAttribute} from "three";
+import { MeshStandardMaterial, MeshBasicMaterial, AdditiveBlending, CameraHelper, Matrix4, InstancedBufferAttribute} from "three";
 import { Texture } from "three";
-import { BoxGeometry } from "three";
-import { CapsuleGeometry } from "three";
-import { BufferGeometry } from "three";
+import { InstancedMesh, Mesh, BoxGeometry, CapsuleGeometry, BufferGeometry } from "three";
 import RAPIER from '../../core/PhysicsWorld';
 import { HitInfo } from '../../core/PhysicsWorld';
 import { PhysicsActor } from "../actors/PhysicsActor";
@@ -21,7 +18,7 @@ import { MobActor } from "../actors/MobActor";
 import { CollisionGroup, ColliderType } from "../../core/PhysicsWorld";
 import { LightProbeGrid } from 'three/examples/jsm/lighting/LightProbeGrid.js';
 import { LightProbeGridHelper } from 'three/examples/jsm/helpers/LightProbeGridHelper.js';
-import { Box3, Color, Object3D } from "three";
+import { Box3, Color, Object3D, Vector2, Vector3 } from "three";
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils';
 import MessageBus from "../messages/MessageBus";
 import { MobDiedMessage } from "../messages/Messages";
@@ -31,6 +28,7 @@ import { foliageColors } from "../../materials/MaterialsConfig";
 import { lightingParams, shadowParams, lightProbeParams } from "../../configs/LightingConfig";
 import { applyFogOfWar } from "../../materials/FogOfWarApplier";
 import { arenaParams } from "../../configs/EnvironmentConfig";
+import VfxSubsystem from "../gameplay/VfxSubsystem";
 
 export class MainGameState extends GameState
 {
@@ -128,9 +126,11 @@ export class MainGameState extends GameState
 			prop.receiveShadow = true;
 			this.gameScene.add(prop);
 			
+			new VfxSubsystem(this.renderContext, this.resourceModule);
+
 			this.generateEnvironmentTerrain();
 			this.initBake();	
-        }, "character-models", "utility-textures", "environment-models");
+        }, "character-models", "utility-textures", "environment-models", "vfx-textures");
 		
         const cubeColliderDesc = RAPIER.ColliderDesc.cuboid(0.5, 0.5, 0.5)
 			.setCollisionGroups((CollisionGroup.ENEMY_HURTBOX << 16 ) | CollisionGroup.PLAYER_HITBOX)
@@ -315,7 +315,7 @@ export class MainGameState extends GameState
 		
         this.gameCamera.updateOrbit(characterPos, orbitDirection, dt);
         this.gameCamera.View.lookAt(characterPos);
-		
+
 		GrassMaterial.uniforms.uTime.value += dt;
     }
 }

@@ -1,3 +1,5 @@
+import { Vector3 } from "three";
+
 export class GenericMessage
 {
     public message: string = "";
@@ -12,3 +14,13 @@ export class GenericMessage
 
 export class PlayerDiedMessage{}
 export class MobDiedMessage{}
+
+export class RequestHitEffect
+{
+	public hitLocation: Vector3;
+	
+	constructor(hit: Vector3)
+	{
+		this.hitLocation = hit;
+	}
+}

@@ -59,7 +59,7 @@ export class PlayerHitReactState implements StateCapable
 
     enter(): void 
 	{
-		this.ctx.Rigidbody?.setLinvel(this.ctx.HitDirection.clone().multiplyScalar(this.HIT_IMPULSE), true);
+		this.ctx.Movement.applyKnockback(this.ctx.HitDirection.clone().multiplyScalar(this.HIT_IMPULSE));
 		this.ctx.HurtBox.Collider.setEnabled(false);
 		this.hitTimer = 0;
     }

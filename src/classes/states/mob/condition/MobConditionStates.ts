@@ -74,7 +74,8 @@ export class MobHitReactState implements StateCapable
 
     enter(): void 
 	{
-		this.ctx.Rigidbody?.setLinvel(this.ctx.HitDirection.clone().multiplyScalar(this.HIT_IMPULSE), true);
+		this.ctx.Movement.applyKnockback(this.ctx.HitDirection.clone().multiplyScalar(this.HIT_IMPULSE));
+		
 		const forward: Vector3 = new Vector3(0, 0, 1).applyQuaternion(this.ctx.Transform!.quaternion);
 		
 		const dot = forward.dot(this.ctx.HitDirection);

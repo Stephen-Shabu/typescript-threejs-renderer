@@ -23,7 +23,7 @@ export class PlayerIdleActionState implements ActionStateCapable
     update(dt: number): void
     {
         const input = Singleton.get().Input;
-        let actionPressed: number = (input.MouseButtons.get('leftMouse')?.isDown ? 1 : 0);
+		let actionPressed: number = (input.getAction('action')?.isDown ? 1 : 0);
 
         if (actionPressed)
         {
@@ -74,7 +74,7 @@ export class PlayerLightAttackState implements ActionStateCapable
 			this.timer += dt;
 		
         const input = Singleton.get().Input;
-        let actionPressed: number = (input.MouseButtons.get('leftMouse')?.isDown ? 1 : 0);
+        let actionPressed: number = (input.getAction('action')?.isDown ? 1 : 0);
 		
         const playerPosition = this.ctx.Rigidbody?.translation();
         const playerForward: Vector3 = new Vector3(0, 0, 1).applyQuaternion(this.ctx.Transform!.quaternion);
@@ -234,7 +234,7 @@ export class PlayerLightAttackFollowUpState implements ActionStateCapable
         this.timer += dt;
 		
         const input = Singleton.get().Input;
-        let actionPressed: number = (input.MouseButtons.get('leftMouse')?.isDown ? 1 : 0);
+        let actionPressed: number = (input.getAction('action')?.isDown ? 1 : 0);
 		
         const playerPosition = this.ctx.Rigidbody?.translation();
         const playerForward: Vector3 = new Vector3(0, 0, 1).applyQuaternion(this.ctx.Transform!.quaternion);

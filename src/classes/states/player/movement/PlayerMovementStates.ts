@@ -17,14 +17,12 @@ export class PlayerMoveState implements StateCapable
     update(dt: number): void
     {
         const input = Singleton.get().Input;
-
-        let sidewardDirection: number = (input.Keys.get('a')?.isDown ? 1 : 0) + (input.Keys.get('d')?.isDown ? -1 : 0);
-        let forwardDirection: number = (input.Keys.get('w')?.isDown ? 1 : 0) + (input.Keys.get('s')?.isDown ? -1 : 0);
-
-        if (sidewardDirection == 0 && forwardDirection == 0 || this.ctx?.IsAttackPause) 
+		const inputVector = input.LeftAxes;
+		
+		if (inputVector.horizontal == 0 && inputVector.vertical == 0 || this.ctx?.IsAttackPause) 
 		{
-            this.ctx.InputVector.x = sidewardDirection;
-            this.ctx.InputVector.y = forwardDirection;
+			this.ctx.InputVector.x = inputVector.horizontal;
+            this.ctx.InputVector.y = inputVector.vertical;
 
             this.moveFSM.changeState(PlayerIdleState);
         }
@@ -33,8 +31,9 @@ export class PlayerMoveState implements StateCapable
         const cameraRight = new Vector3().crossVectors(cameraForward, this.ctx.Camera.View.up).negate();
         cameraForward.y = 0;
 
-        let movementDirection: Vector3 = new Vector3().addVectors(cameraForward.multiplyScalar(forwardDirection), cameraRight.multiplyScalar(sidewardDirection));
-        movementDirection.normalize();
+		let movementDirection: Vector3 = new Vector3().addVectors(cameraForward.multiplyScalar(inputVector.vertical), cameraRight.multiplyScalar(inputVector.horizontal));
+        
+		movementDirection.normalize();
         this.ctx.Heading = movementDirection;
 
         this.ctx.Movement.move(movementDirection, dt);
@@ -60,17 +59,15 @@ export class PlayerIdleState implements StateCapable
     update(dt: number): void
     {
         const input = Singleton.get().Input;
-
-        let sidewardDirection: number = (input.Keys.get('a')?.isDown ? 1 : 0) + (input.Keys.get('d')?.isDown ? -1 : 0);
-        let forwardDirection: number = (input.Keys.get('w')?.isDown ? 1 : 0) + (input.Keys.get('s')?.isDown ? -1 : 0);
+		const inputVector = input.LeftAxes;
 		
-        if (sidewardDirection != 0 && !this.ctx.IsAttackPause || forwardDirection != 0 && !this.ctx.IsAttackPause)
+		if (inputVector.horizontal != 0 && !this.ctx.IsAttackPause || inputVector.vertical != 0 && !this.ctx.IsAttackPause)
         {
             this.moveFSM.changeState(PlayerMoveState);
         }
-		
-		this.ctx.InputVector.x = sidewardDirection;
-		this.ctx.InputVector.y = forwardDirection;
+
+		this.ctx.InputVector.x = inputVector.horizontal;
+		this.ctx.InputVector.y = inputVector.vertical;
 
         this.ctx.Movement.move(this.zeroVector, dt);
         this.ctx.Movement.look(dt);

@@ -39,7 +39,7 @@ export class App
     public update(deltaTime: number): void
     {
         const singleton = Singleton.get();
-        singleton.Input.update();
+        singleton.Input.update(deltaTime);
         singleton.PhysicsWorld.update(deltaTime);
         singleton.Router.updateGameState(deltaTime);
     }

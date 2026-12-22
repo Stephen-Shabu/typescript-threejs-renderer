@@ -306,9 +306,9 @@ export class MainGameState extends GameState
         if(this.player == undefined) return;
 
         const input = Singleton.get().Input;
-        const deltaX = input.consumeMouseInput();
+		const inputVector = input.RightAxes.horizontal;
 		
-        let orbitDirection: number = deltaX * dt * 1.5;
+        let orbitDirection: number = inputVector * dt * 1.5;
         const characterPos = this.player.Root!.position.clone();
         this.player.update(dt);
 		this.barbarian?.update(dt);

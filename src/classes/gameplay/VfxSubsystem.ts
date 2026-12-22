@@ -55,7 +55,7 @@ export default class VfxSubsystem
 		let particleTxt = new Texture();
 		particleTxt = this.resourceModule.getAsset("t_tunel_ring");
 		const particleLayer = new Layers();
-		particleLayer.set(1);
+		particleLayer.set(0);
 		
 		for(let i = 0; i < count; i++)
 		{
@@ -95,7 +95,7 @@ export default class VfxSubsystem
 		
 			const poolItem = {isActive: false, system: hit}
 			pool.push(poolItem);
-			
+
 			if(router.ActiveGameState)
 				router.ActiveGameState.GameScene.add(hit.emitter);
 			this.renderContext.VfxRenderer.addSystem(hit);
